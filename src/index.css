@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #FDFBF9;
+  --color-blush: #F6E2E4;
+  --color-blush-deep: #EAC7CC;
+  --color-burgundy: #6A1026;
+  --color-burgundy-deep: #4A0919;
+  --color-gold: #C89B54;
+  --color-gold-light: #E8D2A6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FDFBF9;
+    color: #2D161C;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.75) rotate(-6deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(12px, -45vh, 0) scale(1) rotate(6deg);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(-10px, -92vh, 0) scale(0.85) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes burstHeartUp {
+  0% {
+    transform: translate3d(0, 30px, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 14px), -220px, 0) scale(1.15) rotate(var(--rot, 10deg));
+    opacity: 0;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes softGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeartUp var(--duration, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-burst-heart {
+  animation: burstHeartUp var(--duration, 4.5s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 8s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-soft-glow {
+  animation: softGlowPulse 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-heart,
+  .animate-burst-heart,
+  .animate-ken-burns,
+  .animate-soft-glow {
+    animation: none !important;
+  }
+}

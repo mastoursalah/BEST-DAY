@@ -1,0 +1,8 @@
+{
+  "name": "Happy Birthday Lucia — A Celebration of Love",
+  "description": "Une section romantique et luxueuse dédiée à l'anniversaire de Lucia, avec carrousel photographique cinématographique et message d'amour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
